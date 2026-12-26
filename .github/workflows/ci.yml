@@ -10,6 +10,10 @@ jobs:
   test:
     runs-on: ubuntu-latest
 
+    env:
+      DATABASE_URL: "sqlite:///./test.db"
+      SECRET_KEY: "ci-test-secret-key-not-for-production"
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
